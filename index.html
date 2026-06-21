@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Perú</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+          <!-- menú -->
+            <a class="navbar-brand" href="index.html">Eventos Perú</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html" onclick="mostrarPagina('inicio')">Inicio</a>
+            </li>
+            <!-- Enlaces al menú desplegable de Eventos -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Eventos</a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                <li>          
+                    <a class="dropdown-item" href="#" onclick="event.preventDefault(); mostrarPagina('gastronomicos')">
+                      Gastrónimicos</a>                             
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="event.preventDefault(); mostrarPagina('musicales')">
+                  Musicales</a></li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="event.preventDefault(); mostrarPagina('culturales')">
+                  Culturales</a></li>
+              </ul>
+            </li>
+            <!-- Enlaces al menú de opciones que te dirigen a sus respectaivas secciones -->
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="mostrarPagina('misEventos')">Mis eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="mostrarPagina('nosotros')">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="mostrarPagina('contacto')">Contacto</a>  
+            </li>
+          </ul>
+          <!-- buscador -->
+            <form class="d-flex ms-auto me-3">
+              <input class="form-control" type="search" placeholder="Buscar" aria-label="Search">
+            </form>
+            <form class="d-flex ms-5">
+                <button id="btnRegistro" class="btn btn-success text-nowrap px-4 py-1" type="button">Registrarse
+                </button>
+                <button id="btnSesion" class="btn btn-outline-success text-nowrap px-4 py-1 mx-3" type="button">Iniciar Sesión
+                </button>
+            </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <!-- Inicio-Baner -->
+    <section id="inicio" class="pagina">
+        <div class="slider next">
+
+        <button class="btn prev" onclick="cambiarSlide(-1)">❮</button>
+
+      <div class="contenido">
+
+            <img id="imagen" src="imagenes/pachamama.avif" alt="Eventos Gastronimicos, musicales y culturales">
+            <h2 id="titulo"></h2>
+
+            <p id="descripcion">
+                Diversos mundos gastronómicos y entretenimiento.
+            </p>
+            <div class="indicadores">
+                <span class="activo"></span>
+                <span></span>
+                <span></span>
+            </div>
+            </div>
+                <button class="btn next" onclick="cambiarSlide(1)">❯</button>
+            </div>
+        
+    </section>
+<!-- Eventos Desplegable-->
+    <section id="eventos" class="pagina d-done">
+    </section>
+  <section id="gastronomicos" class="pagina d-none">
+        <div class="container py-5">
+          <h2 class="text-center mb-5">Eventos Gastronómicos</h2>
+          <div class="row g-4">
+            <!-- CARD 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/PeruGusto.jpg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Perú Mucho Gusto</h5>
+                        <p class="card-text">Festival gastronómico con los mejores sabores del Perú.</p>
+                        <p><strong>📅 Fecha:</strong> 20/07/2026</p>  
+                        <p><strong>📍 Lugar:</strong> Plaza Mayor</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+
+            <!-- CARD 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/feriaCusco.jpeg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Feria del Cusco</h5>
+                        <p class="card-text">Gastronomía y cultura tradicional</p>
+                        <p><strong>📅 Fecha:</strong>25/07/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Cusco</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+           
+            <!-- CARD 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/Cevifest.jpg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Festival del Ceviche</h5>
+                        <p class="card-text">Degustación de platos marinos.</p>
+                        <p><strong>📅 Fecha:</strong>30/07/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Lima</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div> 
+  </section>
+
+  <section id="musicales" class="pagina d-none">
+        <div class="container py-5">
+          <h2 class="text-center mb-5">Eventos Musicales</h2>
+          <div class="row g-4">
+            <!-- CARD 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/mielSanMarvos2.png"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Miel San Marcos</h5>
+                        <p class="card-text">Miel San Marcos regresa a Lima este 2026 para presentarse en el evento Everyone Latam.</p>
+                        <p><strong>📅 Fecha:</strong> 20/06/2026</p>  
+                        <p><strong>📍 Lugar:</strong> Plaza Mayor</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+
+            <!-- CARD 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/PSG.jpeg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">PSG</h5>
+                        <p class="card-text">Ministerio musical y de adoración cristiano</p>
+                        <p><strong>📅 Fecha:</strong>25/09/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Cusco</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+           
+            <!-- CARD 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/festife_rs.jpg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">FestiFe</h5>
+                        <p class="card-text">Gran evento de celebración</p>
+                        <p><strong>📅 Fecha:</strong>30/07/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Lima</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div> 
+
+            <!-- CARD 4 -->
+             <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/ULTRA_PERU_26TH_WEBBANNER_en.png"
+                         class="card-img-top"
+                         alt="concierto musica electro">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Ultra Perú</h5>
+                        <p class="card-text">Vive el pop el la sangre.</p>
+                        <p><strong>📅 Fecha:</strong>30/07/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Mall Plaza</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div> 
+
+            <!-- CARD 5 -->
+             <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/vibra.jpg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Vibra Perú</h5>
+                        <p class="card-text">Acceso al corazón.</p>
+                        <p><strong>📅 Fecha:</strong>20/12/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Lima-Estadio Nacional</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div> 
+            <!-- CARD 6 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/cumbia_rs.jpg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Año Nuevo</h5>
+                        <p class="card-text">Inicia un nuevo años con nosotros.</p>
+                        <p><strong>📅 Fecha:</strong>20/12/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Lima-Estadio Nacional</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>
+  </section>
+
+  <section id="culturales" class="pagina d-none">
+        <div class="container py-5">
+          <h2 class="text-center mb-5">Eventos Culturales</h2>
+          <div class="row g-4">
+            <!-- CARD 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/bella-durmiente.jpg"
+                         class="card-img-top"
+                         alt="una mujer acostada durmiendo hacia arriba">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Bella durmiente</h5>
+                        <p class="card-text">Ballet-Orquesta Sinfónica Nacional.</p>
+                        <p><strong>📅 Fecha:</strong> 17/07/2026</p>  
+                        <p><strong>📍 Lugar:</strong> Teatro Nacional</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+
+            <!-- CARD 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/inti-raymi.webp"
+                         class="card-img-top"
+                         alt="Personas con traje estramboticos-cultural de la sierra">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Inti Raymi</h5>
+                        <p class="card-text">Marca el solsticio de invierno y el inicio del nuevo año.s</p>
+                        <p><strong>📅 Fecha:</strong>24/07/2026</p>  
+                        <p><strong>📍 Lugar:</strong>Cusco, Perú</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div>  
+           
+            <!-- CARD 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow">
+                    <img src="imagenes/wendy.jpg"
+                         class="card-img-top"
+                         alt="Perú Mucho Gusto">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Wendy Ramos: Pájaros en la cabeza.</h5>
+                        <p class="card-text">u-Un viaje lleno de emociones y preguntas reveladoras.</p>
+                        <p><strong>📅 Fecha:</strong>28/06/2026</p>  
+                        <p><strong>📍 Lugar:</strong> Gran Teatro Naciona</p>  
+                        <p class="estado text-danger">No registrado</p>  
+                        <div class="mt-auto d-grid gap-2">  
+                            <button class="btn btn-success" onclick="registrarEvento(this)">Registrarse</button> 
+                            <button class="btn btn-danger" onclick="cancelarRegistro(this)"disabled>Cancelar Registro</button>
+                        </div>  
+                    </div>  
+                </div>  
+            </div> 
+  </section>
+
+
+
+
+    <section id="misEventos" class="pagina d-none">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">Mis Eventos</h2>
+
+            <div id="listaMisEventos" class="row g-4">
+                <p id="mensajeVacio" class="text-center">
+                    Aún no tienes eventos registrados.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="nosotros" class="pagina d-none">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">Nosotros</h2>
+
+            <p class="lead text-center">
+                En Eventos Perú nos especializamos en la organización y difusión
+                de eventos gastronómicos, musicales y culturales a nivel nacional.
+                Nuestro objetivo es conectar a las personas con experiencias únicas
+                que promuevan la cultura, el entretenimiento y la identidad peruana.
+            </p>
+
+            <p>
+                Trabajamos junto a organizadores, artistas, emprendedores y
+                comunidades para ofrecer eventos de calidad que generen valor
+                para los asistentes. A través de nuestra plataforma, los usuarios
+                pueden descubrir nuevos eventos, registrarse fácilmente y gestionar
+                sus actividades desde un solo lugar.
+            </p>
+
+            <p>
+                Creemos que cada evento es una oportunidad para crear recuerdos,
+                fortalecer vínculos y compartir experiencias inolvidables.
+            </p>
+        </div>
+    </section>
+
+    <section id="contacto" class="pagina d-none">
+        <div class="container py-5">
+
+            <h2 class="text-center mb-4">Contacto</h2>
+
+            <form id="formContacto" class="mx-auto" style="max-width:600px;">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="tel" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mensaje</label>
+                    <textarea class="form-control" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Enviar Mensaje
+                </button>
+
+            </form>
+
+        </div>
+    </section>    
+
+  </main>
+  <footer class="footer">
+
+    <div class="footer-contenedor">
+
+        <div class="footer-seccion">
+            <h3>Eventos Perú</h3>
+            <p>
+                Organizamos eventos culturales, musicales,
+                gastronómicos e infantiles para toda la familia.
+            </p>
+        </div>
+
+        <div class="footer-seccion">
+            <h3>Enlaces rápidos</h3>
+            <ul>
+                <li><a class="nav-link" href="index.html" onclick="mostrarPagina('inicio')">Inicio</a></li>
+                <li><a class="nav-link" href="#" onclick="mostrarPagina('misEventos')">Mis eventos</a></li>
+                <li><a class="nav-link" href="#" onclick="mostrarPagina('nosotros')">Nosotros</a></li>
+                <li><a class="nav-link" href="#" onclick="mostrarPagina('cono')">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-seccion">
+            <h3>Contacto</h3>
+            <p>📍 Cusco, Perú</p>
+            <p>📞 +51 999 999 999</p>
+            <p>✉️ contacto@eventosperu.com</p>
+        </div>
+
+        <div class="footer-seccion">
+            <h3>Síguenos</h3>
+            <div class="redes">
+                <a href="https://www.facebook.com/?locale=es_LA">Facebook</a>
+                <a href="https://www.instagram.com/">Instagram</a>
+                <a href="https://www.tiktok.com/es-419/">TikTok</a>
+                <a href="https://www.youtube.com/">YouTube</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-copy">
+        <p>&copy; 2026 Eventos Perú. Todos los derechos reservados.</p>
+    </div>
+
+  </footer>
+
+    <!-- MODAL REGISTRO -->
+    <div class="modal fade" id="modalRegistro" tabindex="-1">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Registro de Usuario</h5>
+                    <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="formRegistro">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label>Nombre Completo</label>
+                            <input type="text"
+                                id="nombre"
+                                class="form-control"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>DNI</label>
+                            <input type="text"
+                                id="dni"
+                                class="form-control"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Correo</label>
+                            <input type="email"
+                                id="correo"
+                                class="form-control"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Contraseña</label>
+                            <input type="password"
+                                id="password"
+                                class="form-control"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-success">
+                            Registrarme
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL LOGIN -->
+    <div class="modal fade" id="modalLogin" tabindex="-1">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Iniciar Sesión</h5>
+
+                <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formLogin">
+
+                <div class="modal-body">
+
+                <div class="mb-3">
+                    <label>Usuario</label>
+                    <input type="text"
+                    class="form-control"
+                    required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Contraseña</label>
+                    <input type="password"
+                    class="form-control"
+                    required>
+                </div>
+
+                </div>
+
+                <div class="modal-footer">
+                <button class="btn btn-primary">
+                    Ingresar
+                </button>
+                </div>
+
+            </form>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  
+    
+</body>
+</html>
